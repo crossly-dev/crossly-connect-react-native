@@ -1,0 +1,60 @@
+{
+  "name": "@crossly/connect-react-native",
+  "version": "0.1.0",
+  "description": "Headless React Native component that connects a seller's marketplace account to Crossly through the seller's own IP-pinned proxy. For Crossly partners.",
+  "main": "./build/index.js",
+  "types": "./build/index.d.ts",
+  "react-native": "./src/index.ts",
+  "source": "./src/index.ts",
+  "files": [
+    "build",
+    "src",
+    "!src/**/__tests__",
+    "ios",
+    "!ios/Tests",
+    "android",
+    "!android/build",
+    "expo-module.config.json",
+    "app.plugin.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "crossly",
+    "react-native",
+    "expo",
+    "webview",
+    "proxy",
+    "marketplace",
+    "connect"
+  ],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/crossly-dev/crossly-connect-react-native.git" },
+  "homepage": "https://crossly.net/partners",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@preeternal/react-native-cookie-manager": ">=7.0.0",
+    "expo": ">=52.0.0",
+    "react": ">=18.2.0",
+    "react-native": ">=0.74.0",
+    "react-native-webview": ">=13.0.0"
+  },
+  "devDependencies": {
+    "@preeternal/react-native-cookie-manager": "7.0.0",
+    "@types/react": "~19.3.0",
+    "expo": "~58.0.26",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-webview": "14.0.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.0.5"
+  }
+}

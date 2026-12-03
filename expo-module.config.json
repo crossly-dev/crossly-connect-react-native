@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CrosslyConnectModule"]
+  },
+  "android": {
+    "modules": ["net.crossly.connect.reactnative.CrosslyConnectModule"]
+  }
+}

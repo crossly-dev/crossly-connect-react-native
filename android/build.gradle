@@ -1,0 +1,23 @@
+// Gradle for @crossly/connect-react-native's native module. expo-module-gradle-plugin applies Kotlin, adds
+// expo-modules-core and takes compileSdk/minSdk from the host app.
+
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'net.crossly.connect.reactnative'
+version = '0.1.0'
+
+android {
+  namespace 'net.crossly.connect.reactnative'
+}
+
+dependencies {
+  // ProxyController / ProxyConfig (PROXY_OVERRIDE since 1.1, setReverseBypassEnabled since 1.5). react-native-webview's
+  // own androidx.webkit resolves to the higher of the two.
+  implementation 'androidx.webkit:webkit:1.12.1'
+
+  // LoopbackRelayForwarderTest (pure JVM: the CONNECT parser, the allowlist, forwarding against a fake relay).
+  testImplementation 'junit:junit:4.13.2'
+}
