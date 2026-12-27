@@ -1,4 +1,46 @@
-# @crossly/connect-react-native
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">@crossly/connect-react-native</h1>
+<p align="center">Crossly Connect SDK for React Native: let a seller connect a marketplace account from your app, through their own IP-pinned Crossly proxy. For Crossly partners.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-sdk.svg" alt="Official Crossly SDK" height="28"></a><br>
+  <a href="https://www.npmjs.com/package/@crossly/connect-react-native"><img src="https://img.shields.io/npm/v/@crossly/connect-react-native" alt="npm"></a>
+  <a href="https://www.npmjs.com/package/@crossly/connect-react-native"><img src="https://img.shields.io/npm/dm/@crossly/connect-react-native" alt="npm downloads"></a>
+  <a href="https://github.com/crossly-dev/crossly-connect-react-native/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-connect-react-native/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/crossly-connect-react-native/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-connect-react-native" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/partner-connect-sdks">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
+
+## Quick start
+
+> **Partner access:** this SDK needs a Crossly partner key (used server-side only). [Request access](https://crossly.net/partners).
+
+```sh
+npx expo install @crossly/connect-react-native react-native-webview @preeternal/react-native-cookie-manager
+```
+
+Peer dependencies: `react`, `react-native`, `expo`, `react-native-webview` (≥ 13),
+`@preeternal/react-native-cookie-manager` (≥ 7, reads the Android WebView's cookie store including HttpOnly cookies; on iOS the SDK reads its own login store).
+
+Expo (managed / CNG) - add the config plugin, then rebuild (`npx expo prebuild` / EAS build):
+
+```json
+{ "expo": { "plugins": ["@crossly/connect-react-native"] } }
+```
+
+The plugin raises the iOS deployment target to at least 16.4 if it is lower
+(`["@crossly/connect-react-native", { "ios": { "deploymentTarget": "17.0" } }]` to raise it further).
+The native module is linked by Expo autolinking. Bare apps: `cd ios && pod install`, then rebuild.
+
+Then open a login with the connect session your server creates. See [Usage](#usage).
+
+## Overview
 
 Connect a seller's marketplace account (Poshmark, Mercari, Depop, Vinted, …) to Crossly from your React Native
 app. The seller signs in inside a WebView whose marketplace traffic goes through **that seller's own IP-pinned
@@ -7,8 +49,6 @@ system browser instead.
 
 Headless: the component draws only the WebView. Every header, button, message and loading state is yours, through
 props and render functions. There is no Crossly branding or copy in the package.
-
-> **Partner access:** this SDK needs a Crossly partner key (used server-side only). Request access at https://crossly.net/partners.
 
 ## The rule: no proxy, no login
 
@@ -30,25 +70,6 @@ Offer another way to connect (e.g. your desktop extension) when `canProxy()` say
 | Android | An Android System WebView with `PROXY_OVERRIDE` and `PROXY_OVERRIDE_REVERSE_BYPASS` (androidx.webkit). Any current WebView has both; otherwise `android_no_proxy_override`. |
 | Runtime | A development or production build. **Not Expo Go** (`expo_go`): the SDK has native code. |
 | Expo modules | Expo SDK 52+ (managed or bare). A bare React Native app needs `npx install-expo-modules` first. |
-
-## Install
-
-```sh
-npx expo install @crossly/connect-react-native react-native-webview @preeternal/react-native-cookie-manager
-```
-
-Peer dependencies: `react`, `react-native`, `expo`, `react-native-webview` (≥ 13),
-`@preeternal/react-native-cookie-manager` (≥ 7, reads the Android WebView's cookie store including HttpOnly cookies; on iOS the SDK reads its own login store).
-
-Expo (managed / CNG) — add the config plugin, then rebuild (`npx expo prebuild` / EAS build):
-
-```json
-{ "expo": { "plugins": ["@crossly/connect-react-native"] } }
-```
-
-The plugin raises the iOS deployment target to at least 16.4 if it is lower
-(`["@crossly/connect-react-native", { "ios": { "deploymentTarget": "17.0" } }]` to raise it further).
-The native module is linked by Expo autolinking. Bare apps: `cd ios && pod install`, then rebuild.
 
 ## The flow
 
@@ -87,7 +108,7 @@ function ConnectScreen({ session, onClose }: { session: ConnectSession; onClose:
         if (r.type === 'oauth') pollSessionStatus(r.sessionId);
       }}
       onError={(err, { auto }) => {
-        if (!auto) showToast(err.retryable ? 'Not signed in yet — try again' : 'Start over');
+        if (!auto) showToast(err.retryable ? 'Not signed in yet - try again' : 'Start over');
       }}
       renderLoading={() => <MySpinner />}
       renderBlocked={({ reason }) => <MyConnectFromComputer reason={reason} onClose={onClose} />}
@@ -120,7 +141,7 @@ const { ok, reason } = await canProxy();
 | `renderLoading?()` | Shown while preparing, while pages load, and while an OAuth page is open. |
 | `renderControls?(state)` | Rendered below the WebView: `{ currentUrl, loggedInDetected, uploading, confirmLoggedIn }`. Give sellers a "I'm signed in" control calling `confirmLoggedIn` for when detection misses. |
 | `renderComplete?(result)` | Shown after the hand-over (the WebView is gone). |
-| `clearCookiesFirst?` | Sign the WebView out of everything first — use for a *new* account so the previous account's session is not reused. On Android this clears your app's whole WebView cookie store; on iOS every login already starts on an empty store. |
+| `clearCookiesFirst?` | Sign the WebView out of everything first - use for a *new* account so the previous account's session is not reused. On Android this clears your app's whole WebView cookie store; on iOS every login already starts on an empty store. |
 | `autoDetect?` | Upload as soon as a page matches `login.loggedInMatchers` (default `true`). |
 | `settleMs?` | Delay between detection and reading cookies (default 1500). |
 | `openAuthSession?(url)` | OAuth sessions: open in an auth session (e.g. `WebBrowser.openAuthSessionAsync`). Default: `Linking.openURL`. |
@@ -180,3 +201,13 @@ These cannot be unit-tested and must be verified on real devices before relying 
 ## License
 
 MIT
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
